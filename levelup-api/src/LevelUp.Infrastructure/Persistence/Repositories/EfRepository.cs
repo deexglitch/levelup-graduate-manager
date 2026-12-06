@@ -1,3 +1,4 @@
+using System.Linq.Expressions;
 using LevelUp.Application.Common.Interfaces;
 using LevelUp.Domain.Common;
 using Microsoft.EntityFrameworkCore;
@@ -12,5 +13,35 @@ public class EfRepository<T>(LevelUpDbContext context) : IRepository<T> where T 
     private readonly LevelUpDbContext _context = context;
     private readonly DbSet<T> _set = context.Set<T>();
 
-    // TODO: Implement IRepository<T> using _context and _set.
+    public async Task<IReadOnlyList<T>> GetAllAsync(
+        Expression<Func<T, bool>>? predicate = null,
+        CancellationToken cancellationToken = default)
+    {
+        IQueryable<T> query = _set.AsNoTracking();
+
+        if (predicate is not null)
+        {
+            query = query.Where(predicate);
+        }
+
+        return await query.ToListAsync(cancellationToken);
+    }
+
+    public async Task<T?> GetByIdAsync(Guid id, CancellationToken cancellationToken = default)
+    {
+        // FindAsync looks the record up by its primary key (GraduateId), which is what IEntity.Id maps to.
+        return await _set.FindAsync([id], cancellationToken);
+    }
+
+    public async Task AddAsync(T entity, CancellationToken cancellationToken = default)
+    {
+        await _set.AddAsync(entity, cancellationToken);
+        await _context.SaveChangesAsync(cancellationToken);
+    }
+
+    public async Task UpdateAsync(T entity, CancellationToken cancellationToken = default)
+    {
+        _set.Update(entity);
+        await _context.SaveChangesAsync(cancellationToken);
+    }
 }
