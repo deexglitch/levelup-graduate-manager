@@ -1,0 +1,8 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/LevelUp.Api/LevelUp.Api.csproj" />
+    <Project Path="src/LevelUp.Application/LevelUp.Application.csproj" />
+    <Project Path="src/LevelUp.Domain/LevelUp.Domain.csproj" />
+    <Project Path="src/LevelUp.Infrastructure/LevelUp.Infrastructure.csproj" />
+  </Folder>
+</Solution>

@@ -1,0 +1,6 @@
+@LevelUp_Api_HostAddress = http://localhost:5045
+
+GET {{LevelUp_Api_HostAddress}}/api/graduates
+Accept: application/json
+
+###

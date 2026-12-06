@@ -1,0 +1,28 @@
+/*
+ * Brand fonts, self-hosted from public/assets/fonts.
+ * Orbitron ships in two weights: 400 (Regular) and 800 (ExtraBold).
+ * Any weight above 500 (font-semibold, font-bold, font-extrabold, ...) renders as ExtraBold.
+ */
+@font-face {
+  font-family: "Orbitron";
+  src: url("/assets/fonts/orbitron/Orbitron-Regular.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Orbitron";
+  src: url("/assets/fonts/orbitron/Orbitron-ExtraBold.ttf") format("truetype");
+  font-weight: 800;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Micro 5";
+  src: url("/assets/fonts/micro5/Micro5-Regular.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}

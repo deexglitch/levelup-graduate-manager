@@ -1,0 +1,36 @@
+/*
+ * Reusable brand pieces written in plain CSS. Use them as regular class names,
+ * alongside Tailwind utilities if you like: <div className="retro-stripes h-12" />.
+ */
+@layer components {
+  /* The four horizontal stripes used throughout the designs (blue, green, gold, red). */
+  .retro-stripes {
+    --stripe-gap: 4%;
+    height: 3rem;
+    background: linear-gradient(
+      to bottom,
+      var(--color-lunar-blue) 0 calc(25% - var(--stripe-gap)),
+      transparent calc(25% - var(--stripe-gap)) 25%,
+      var(--color-alien-green) 25% calc(50% - var(--stripe-gap)),
+      transparent calc(50% - var(--stripe-gap)) 50%,
+      var(--color-solar-gold) 50% calc(75% - var(--stripe-gap)),
+      transparent calc(75% - var(--stripe-gap)) 75%,
+      var(--color-rocket-red) 75% 100%
+    );
+  }
+
+  /* Starfield background from public/assets/backgrounds. */
+  .bg-space {
+    background-color: var(--color-black-hole);
+    background-image: url("/assets/backgrounds/space-background.webp");
+    background-size: cover;
+    background-position: center top;
+  }
+
+  /* Pixel-style label used for nav links, buttons and table headings. */
+  .text-pixel {
+    font-family: var(--font-micro);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
+}

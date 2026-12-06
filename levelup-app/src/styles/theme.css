@@ -1,0 +1,30 @@
+/*
+ * Level Up brand tokens (see levelup-designs/brand guide).
+ *
+ * Declared with Tailwind's @theme, so each token is available two ways:
+ *   Tailwind:  bg-black-hole, text-orbit-green, border-solar-gold, font-micro, ...
+ *   Plain CSS: var(--color-orbit-green), var(--font-micro), ...
+ *
+ * "static" makes Tailwind always emit these variables, even if no utility uses them yet,
+ * so they are always safe to reference from regular CSS.
+ */
+@theme static {
+  /* Primary colours */
+  --color-black-hole: #000000;
+  --color-orbit-green: #e3f0d3;
+
+  /* Secondary colours */
+  --color-solar-gold: #f1a51f;
+  --color-rocket-red: #ed2224;
+  --color-lunar-blue: #31ade3;
+  --color-alien-green: #71c389;
+
+  /* Supporting neutrals taken from the page designs */
+  --color-deep-space: #080808; /* page background */
+  --color-stardust: #8a8a82; /* divider lines and table borders */
+
+  /* Fonts (self-hosted, see fonts.css) */
+  --font-sans: "Orbitron", ui-sans-serif, system-ui, sans-serif; /* Tailwind's default font */
+  --font-orbitron: "Orbitron", ui-sans-serif, system-ui, sans-serif; /* headings and body copy */
+  --font-micro: "Micro 5", ui-monospace, monospace; /* nav links, buttons, table headings */
+}
